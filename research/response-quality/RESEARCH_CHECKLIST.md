@@ -5,7 +5,7 @@ validation.
 
 | area | status | evidence or remaining work |
 |---|---|---|
-| Research question | complete | `PROTOCOL.md` states the comparison. |
+| Research question | complete | `RESEARCH_QUESTION.md` records the question first; `PROTOCOL.md` maps the question to the primary and secondary outcomes. |
 | Conditions | complete | Local validation and provider structured output are defined. |
 | Fixed case matrix | complete | 30 cases, ten scenarios, three replicates per scenario. |
 | Related-work positioning | complete | `RELATED_WORK.md` maps validity, benchmark, judge, variance, and tool-environment literature to this study's narrower claims. |

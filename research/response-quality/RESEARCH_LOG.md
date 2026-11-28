@@ -337,3 +337,29 @@ This log records decisions made before the next result is generated.
   limitations, then decide whether a larger or more diverse human calibration
   sample is warranted.
 - **Decided by:** Julie Elkins, with Codex implementation support.
+
+## 2026-11-28 -- reframe the manuscript around the research question
+
+### Decision: make evidence-contract satisfaction the primary outcome
+
+- **Decided:** Revise the manuscript and protocol so the question is recorded
+  before the paper, evidence-contract satisfaction over all attempted cases is
+  the primary outcome, and protocol acceptance and refusal are secondary
+  outcomes.
+- **Instead of:** Retaining the kitchen-sink research question, polishing the
+  abstract without changing the method framing, or describing author actions
+  as contributions.
+- **Why:** An external research review identified that the earlier draft
+  introduced undefined terms, mixed models with conditions, and did not explain
+  why the methods answered a constrained question. The revised structure makes
+  the question, comparison, outcome, and claim boundary inspectable.
+- **Costs if wrong:** Protocol acceptance may receive less emphasis in the
+  abstract, but it remains a reported secondary diagnostic. The prior wording
+  remains recoverable through Git history.
+- **Public boundary:** The public repository receives only the generic
+  question record, protocol, manuscript, and writing guidance. Reviewer
+  identity and private correspondence are not included.
+- **Current state:** The local manuscript and anonymized PDF were updated and
+  visually checked. The revised abstract is not being sent to the external
+  reviewer yet.
+- **Decided by:** Julie Elkins, with Codex implementation support.

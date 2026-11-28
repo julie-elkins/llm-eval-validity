@@ -164,6 +164,7 @@ quality.
 
 ## Documents
 
+- [Research question and study map](RESEARCH_QUESTION.md)
 - [Protocol and planned replication](PROTOCOL.md)
 - [Frozen results and analysis](RESULTS.md)
 - [Response-quality paper draft](paper.md)

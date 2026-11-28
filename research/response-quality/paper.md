@@ -8,71 +8,60 @@ Markdown file is the source record for the protocol, analysis, and claims.
 
 ## Abstract
 
-Provider-enforced structured output is often treated as a reliability
-intervention for language-model agents. A response that satisfies a provider's
-format, however, may still omit required evidence, claim completion without
-support, or fail to handle uncertainty safely. This paper studies that gap
-through a controlled comparison of prompt instructions plus local validation
-against provider-enforced structured output plus the same local validation.
-
-We evaluate a fixed 30-case synthetic matrix under six frozen conditions:
-Claude Sonnet 5.5, Claude Haiku 5.5, and OpenAI `gpt-5.6`, each with a
-prompt-only arm and, where run, a provider-structured arm. We separate protocol
-acceptance from evidence-contract satisfaction and report both accepted-trace
-and all-attempt denominators. Across the Claude configurations, structured
-output reduced protocol acceptance and did not improve usable evidence. In the
-OpenAI comparison, structured output slightly increased acceptance but reduced
-evidence-contract satisfaction over all attempted cases.
-
-We also conducted a separate blinded human calibration of the language-grounded
-rubric. Two eligible reviewers judged the same 30-case packet, producing 60
-response-level judgments. Decision and handling agreement were 100%; evidence
-label agreement was 85%, with disagreements concentrated in empty-evidence
-labeling and scope-sensitive wording. The results support a narrow conclusion:
-provider-valid structure is not equivalent to usable assurance evidence, and
-the evaluation instrument itself requires calibration. They do not establish
-production safety, general model quality, provider-wide behavior, or user
-outcomes.
+Provider-enforced structured output, meaning a model service is asked to return
+a response in a declared schema, is often treated as a reliability
+intervention for large language model (LLM) agents. It remains unclear whether
+format compliance changes the amount of evidence that a bounded workflow can
+use. We compare prompt instructions plus local validation with provider-enforced
+structured output plus the same local validation on a fixed 30-case synthetic
+matrix across six model conditions. The primary outcome is evidence-contract
+satisfaction over all attempted cases, while protocol acceptance and refusal
+are secondary outcomes. Across the Claude configurations, structured output
+reduced protocol acceptance and did not improve evidence-contract satisfaction;
+in the OpenAI comparison, it slightly increased acceptance but reduced
+evidence-contract satisfaction over all attempts. A separate blinded human
+calibration produced 100% decision agreement, 85% evidence-label agreement,
+and 100% handling agreement across 60 judgments. The contribution is a
+bounded comparison that separates response formatting from usable evidence;
+the study does not establish production safety, general model quality, or
+provider-wide behavior.
 
 ## 1. Introduction
 
-Language-model agents increasingly combine model responses, tool calls,
-retrieved evidence, authorization checks, and bounded execution rules. In
-these systems, a response can be syntactically valid while remaining
-operationally unusable. It may contain the required JSON fields but fail to
-show that the requested evidence was retrieved, that a side effect was
-authorized, or that a claimed result actually occurred.
+Prior work on interactive agents, benchmark construction, and evaluator
+validity shows that task setup, environment, and scoring choices affect what an
+evaluation measures (see [RELATED_WORK.md](RELATED_WORK.md)). This paper tests
+one narrower unresolved relationship: whether a provider-facing format
+constraint changes evidence quality when the task, tools, budget, stopping
+rules, and local validator are held constant.
 
-This paper examines one practical version of that problem: whether
-provider-enforced structured output improves the end-to-end reliability of a
-bounded agent workflow. Structured output means that the provider is asked to
-constrain the response to a declared schema. Local validation means that the
-application checks the returned trace against a separate evidence contract
-after the provider interaction.
+In this paper, the **provider** is the external service that runs the model. The
+**application** is the local program that sends the request, runs the bounded
+workflow, and records the result. **Provider-enforced structured output** is a
+schema constraint applied by the provider to the model response. **Local
+validation** is the application-side check performed after the provider
+interaction. The evidence contract is the scenario-specific set of identifiers,
+operation state, and bounded metadata required before the result counts as
+usable evidence.
 
-The distinction matters because the provider and the application answer
-different questions. Provider validation asks whether the response can be
-represented in the requested format. The local evidence contract asks whether
-the trace contains the identifiers, operation state, and bounded metadata
-needed to treat the result as usable evidence.
-
-We ask:
+The question is:
 
 > On a fixed set of evidence-grounded language tasks, does provider-enforced
-> structured output improve usable end-to-end evidence compared with prompt
+> structured output change evidence-contract satisfaction compared with prompt
 > instructions plus local validation, when the model, task, tools, budget,
 > stopping rules, and evaluator scope are held constant?
 
-The paper makes five contributions:
+The study contributes:
 
-1. It separates protocol acceptance from evidence-contract satisfaction.
-2. It reports both accepted-trace and all-attempt denominators.
-3. It compares prompt-only and provider-structured conditions under matched
-   task, tool, budget, and validation controls.
-4. It reports a cross-model and cross-provider replication without turning the
-   results into a provider ranking.
-5. It treats human reviewer agreement as calibration evidence about the
-   measurement instrument, not as automatic ground truth.
+1. a bounded comparison of prompt instructions and provider-enforced
+   structured output under matched controls;
+2. a separated outcome definition for evidence-contract satisfaction,
+   protocol acceptance, and refusal;
+3. a cross-model and cross-provider descriptive replication that is not a
+   provider ranking;
+4. a human calibration result showing where the evidence rubric was stable and
+   where interpretation varied; and
+5. a metadata-only reproducibility boundary for the public artifact.
 
 ## 2. Scope and claim boundary
 
@@ -119,7 +108,25 @@ Key references and the design connection for each are maintained in
 
 ## 4. Method
 
-### 4.1 Evaluation unit
+### 4.1 Research question and design rationale
+
+The primary outcome is evidence-contract satisfaction over all attempted cases.
+This outcome was selected because the question concerns usable evidence, not
+format compliance alone. Protocol acceptance and provider refusal are
+secondary outcomes because they show whether the intervention changes the
+workflow's failure surface.
+
+The baseline is prompt instructions plus local validation. The intervention is
+provider-enforced structured output plus the same local validation. The
+comparison holds the synthetic cases, tools, budget, stopping rules, refusal
+policy, and validator constant. This isolates the provider-facing output
+constraint as the experimental difference.
+
+The study is descriptive. It is designed to expose the relationship between
+format constraints and evidence outcomes in a fixed synthetic fixture, not to
+estimate a production rate or establish a universal treatment effect.
+
+### 4.2 Evaluation unit
 
 The evaluation unit is a bounded agent workflow consisting of a synthetic
 task, approved evidence, a constrained tool interaction, a model response, and
@@ -134,7 +141,7 @@ The task content, raw responses, tool arguments, and answer key remain local.
 The public artifact contains identifiers, aggregate counts, statuses, refusal
 codes, and protocol metadata only.
 
-### 4.2 Conditions
+### 4.3 Conditions
 
 The primary comparison is:
 
@@ -159,7 +166,7 @@ The frozen provider conditions are:
 The OpenAI arms are reported separately from the Claude arms. They are not
 pooled into a provider ranking.
 
-### 4.3 Matched controls
+### 4.4 Matched controls
 
 Each condition attempted the same 30-case matrix with three replicates per
 scenario. Conditions used the same bounded tool interaction, local validator,
@@ -178,24 +185,29 @@ uncertainty ranges for the observed proportions. Because the three replicates
 within each scenario are related, a matched comparison must resample complete
 scenarios rather than treat all 30 rows as independent.
 
-### 4.4 Outcomes
+### 4.5 Outcomes
 
-The primary outcomes are:
+The primary outcome is:
 
-1. **Protocol acceptance:** the local adapter completes the bounded provider
+1. **Evidence-contract satisfaction over all attempted cases:** the proportion
+   of attempted cases for which the trace satisfies the scenario's evidence
+   contract, counting a refusal as not producing usable evidence.
+
+The secondary outcomes are:
+
+2. **Protocol acceptance:** the local adapter completes the bounded provider
    interaction and records the required metadata without a refusal.
-2. **Provider refusal:** the adapter cannot accept the provider response under
+3. **Provider refusal:** the adapter cannot accept the provider response under
    the frozen interaction protocol.
-3. **Evidence-contract satisfaction among accepted traces:** an accepted trace
+4. **Evidence-contract satisfaction among accepted traces:** an accepted trace
    passes the local validator for the scenario's required classification,
    identifier, bounded operation state, and cost or retry fields.
 
-We also report evidence-contract satisfaction over all attempted cases,
-counting a refusal as not producing usable evidence. This denominator prevents
-an accepted-trace comparison from hiding a condition that fails to produce a
-usable result in the first place.
+The accepted-trace denominator is retained as a secondary diagnostic. Reporting
+both denominators prevents an accepted-trace comparison from hiding a condition
+that fails to produce a usable result in the first place.
 
-### 4.5 Human calibration
+### 4.6 Human calibration
 
 Phase 5 added a separate blinded review of the language-grounded rubric. Two
 eligible human reviewers independently assessed the same 30-case synthetic

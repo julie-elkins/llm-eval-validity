@@ -2,9 +2,15 @@
 
 ## Research question
 
-On a fixed synthetic agent-workflow matrix, does adding provider-enforced
-structured output improve protocol acceptance or evidence-contract satisfaction
-compared with prompt output plus local validation?
+On a fixed matrix of evidence-grounded language tasks, how does adding
+provider-enforced structured output change evidence-contract satisfaction
+compared with prompt instructions plus the same local validation?
+
+The question follows the structure “question word + experiment + clause.” It
+names one intervention, one primary outcome, and one bounded task matrix.
+Protocol acceptance and provider refusal are secondary outcomes because they
+describe the workflow's failure surface rather than the primary evidence
+question.
 
 ## Definitions
 
@@ -45,16 +51,31 @@ cost improvement because the conditions had different refusal rates.
 
 ## Outcomes
 
-The primary outcomes are:
+The primary outcome is evidence-contract satisfaction over all attempted cases,
+counting refusals as not satisfying the contract. This is the study's main
+measure of usable evidence because the question is not whether a response can
+be formatted; it is whether the bounded workflow produces evidence that meets
+the scenario contract.
+
+The secondary outcomes are:
 
 1. protocol acceptance rate;
-2. provider refusal rate;
+2. provider refusal rate; and
 3. evidence-contract satisfaction among accepted traces.
 
-The secondary descriptive outcome is evidence-contract satisfaction over all
-attempted cases, counting refusals as not satisfying the contract. This is
-reported because a system that refuses a case has not produced usable evidence
-for that case.
+The accepted-trace denominator remains useful as a diagnostic. Reporting both
+denominators shows whether a condition looks stable only after refused cases
+have been removed.
+
+## Question-to-design map
+
+| Question element | Design choice | Reason |
+|---|---|---|
+| Intervention | Provider-facing structured-output schema | Isolates the format constraint being tested |
+| Baseline | Prompt instructions plus local validation | Shows the comparison without the intervention |
+| Primary outcome | Evidence-contract satisfaction over all attempts | Measures usable evidence, including refusal behavior |
+| Secondary outcomes | Acceptance, refusal, and accepted-trace satisfaction | Shows how the intervention changes the failure surface |
+| Matched controls | Same cases, tools, budget, stopping rules, refusal policy, and validator | Prevents resource differences from explaining the result |
 
 ## Fixed controls
 
