@@ -31,6 +31,7 @@ and the [Nature reporting summary](https://www.nature.com/documents/nr-reporting
 | Broader impacts | complete for pilot paper | The paper addresses false confidence, over-blocking, release delay, and responsibility-shifting risks. |
 | Robustness matrix | complete for phases 1--3; Phase 4 complete locally | Earlier held-out cases and the Phase-4 split-aware matrix pass their pre-specified controls. |
 | Independent reproduction | complete for phases 1--4 | Fresh clones reproduced the earlier matrices and the Phase-4 run from the merged harness `main` revision. |
+| Self-modifying harness or memory-policy phase | future work | The current phases keep the evaluation boundary fixed. A future phase must record the proposed change, proposer/approver lineage, frozen and held-out reruns, independent verification, and rollback or deletion evidence. |
 | LLM-backed system validation | not started | Requires a bounded agent, model or deterministic model substitute, tools, traces, independent evaluator, cost/latency ceilings, and a locked scenario set. |
 
 ## Claim discipline
