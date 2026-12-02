@@ -117,6 +117,12 @@ evaluation, provenance, stale evidence, human approval, release gates, or
 measurement validity individually. The positioning and adjacent references are
 listed in [RELATED_WORK.md](RELATED_WORK.md).
 
+Self-modifying harnesses and memory policies are a deliberate future extension.
+They create a second-order validity problem: the system under review can change
+the cases, feedback, or scoring rules used to decide whether it remains
+authorized. The current phases keep that evaluation boundary fixed, so they do
+not establish how to verify a self-change.
+
 ## 4. Method
 
 ### 4.1 Study design
@@ -349,6 +355,12 @@ interpret the same evidence.
 The protocol tests bounded workflow changes. It does not cover every possible change
 to model weights, hidden model state, external services, data distributions, or
 organizational practice.
+
+The Phase-4 cases also do not include a harness or memory-policy change that
+modifies the evaluation boundary itself. A future phase should require an exact
+change receipt, separate proposer and approver lineage, frozen and held-out
+reruns, independent verification, and rollback or deletion evidence before a
+self-change can support reauthorization.
 
 The cost counters are relative units. They allow conditions to be compared inside the
 protocol but are not financial, latency, or staffing estimates.

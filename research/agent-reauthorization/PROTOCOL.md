@@ -70,6 +70,31 @@ Each family will contain:
 - one case where affected evidence must be rerun; and
 - one negative control that looks healthy but must not be approved.
 
+### Future extension: self-modifying harnesses and memory policies
+
+This is not part of Phases 1--4. A future phase should add cases where the
+harness or a memory policy changes the evaluation or feedback boundary itself.
+The existing phases intentionally keep those components fixed so the current
+results remain interpretable.
+
+Each future self-change case should record:
+
+- the proposed change and its exact diff or content digest;
+- the component that proposed the change and the component or person that
+  approved it;
+- the frozen anchor cases and locked holdout cases rerun before approval;
+- the independent verification result, meaning a check that did not propose or
+  approve the change;
+- the before-and-after failure categories, cost, and latency; and
+- rollback, deletion, provenance, and stale-memory evidence when the change
+  persists across sessions.
+
+The change must not approve itself solely because its own judge score improved.
+The future protocol should keep the proposer, approver, and evidence holder
+distinct where possible and route missing or conflicting evidence to
+`review_required`. This extension is a research design requirement, not a claim
+that the current synthetic results establish safe self-modification.
+
 A negative control is a deliberately plausible green-looking case used to test whether
 the protocol catches the condition it claims to govern.
 
