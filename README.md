@@ -17,6 +17,10 @@ customer-service agent tested across a 24-cell factorial design (3 models x 2 pr
 document corpora x 2 retrievers). It is vendored here as a fixture, not re-run — see
 [Provenance](#provenance).
 
+Use the [research note template](docs/templates/research-note-template.md) when
+recording a new validity study or evaluation comparison. It keeps the score,
+uncertainty, controls, failure causes, and claim boundary together.
+
 ## Part 3 of the three-part learning path
 
 This repository is the measurement step after the
